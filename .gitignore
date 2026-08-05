@@ -1,0 +1,35 @@
+# Ownership split for template vaults (grepleria-configs
+# plans/obsidian-vault-platform/layering-design.md — vault-genesis seam).
+# This file lives INSIDE the vault so the rules travel with it however it
+# is consumed (template-remote checkout or platform seed).
+
+# ── Platform-owned: NEVER in the template ─────────────────────────────────
+# LiveSync + vault-operator are installed and configured BY THE PLATFORM
+# (the vault-host role): their data.json carries live credentials — the
+# scoped CouchDB password, the E2E passphrase, the MCP token. A template
+# update restoring these would clobber a live vault's sync identity (the
+# exact highstate-clobber failure class the platform already fixed once).
+.obsidian/plugins/obsidian-livesync/
+.obsidian/plugins/vault-operator/
+.obsidian/plugins/*/.ow-*
+.obsidian/.adopted-*
+
+# ── Per-session / per-device state ────────────────────────────────────────
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/graph.json
+.obsidian/core-plugins-migration.json
+
+# ── Runtime dirs other tools own inside a live vault ──────────────────────
+.vault-operator/
+.livesync/
+.trash/
+
+# ── OS noise ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# NOTE — deliberately TRACKED: content-plugin data.json files (tasknotes,
+# folder-notes, pdf-plus, ...). Those are the template's DEFAULT settings
+# and part of what it exists to standardize. The exclusions above target
+# credentials and per-instance state, not plugin settings in general.
