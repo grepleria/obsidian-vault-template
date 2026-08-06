@@ -1,0 +1,4 @@
+{
+  "_doc": "Org-managed plugin settings (grepleria-configs plans/obsidian-vault-platform/layering-design.md 7b). Keys listed under policies.<plugin-id> are MANAGED: appliers (browser seed-plugin-policy.js; host seed-adopt in the native role) re-impose them whenever this file's content changes. Keys NOT listed here belong to the user, forever. This file is version-controlled here so standards evolve with the template, and it is auto-pulled into existing vaults (the ONE file that self-propagates; content updates stay manual merges). NEVER put secrets here: the repo is public and the file is served to browsers.",
+  "policies": {}
+}
