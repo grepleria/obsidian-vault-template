@@ -33,3 +33,9 @@ Thumbs.db
 # folder-notes, pdf-plus, ...). Those are the template's DEFAULT settings
 # and part of what it exists to standardize. The exclusions above target
 # credentials and per-instance state, not plugin settings in general.
+
+# ── Sync-node local database (layering-design.md §3.2) ────────────────────
+# The LiveSync CLI daemon keeps its local PouchDB (leveldb) in the vault
+# root under this fixed name; on NFS-mounted vaults the actuator symlinks
+# it to host-local storage. Never vault content, never committed.
+headless-vault-livesync-v2/
