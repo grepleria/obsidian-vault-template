@@ -51,6 +51,30 @@ evidence-of-record should be converted to PDF (Bates-stamped) and ingested via
 `intake_production.py`. The durable automation home for conversion is a platform n8n
 flow on the intake share (post-webhook gives the vault a two-way hook when that lands).
 
+## maintain_rollups.py — issue roll-ups (Phase 3)
+
+Recomputes every issue's `descendants` list from `parent:` links (transitive, cycle-safe)
+and rewrites the frontmatter in place, so issue pages roll up facts linked to sub-issues.
+Run after restructuring the issue tree; `--check` previews. Idempotent.
+
+```bash
+python3 tools/maintain_rollups.py
+```
+
+## lint_vault.py — the conventions cop (Phase 3)
+
+Enforces Case/CONVENTIONS.md: pick-list vocabulary, ISO 8601 date shapes (space-separator
+errors carry the exact fix; timezone offsets get a policy INFO), sourceless/unlinked
+facts, unresolved `[[links]]`, duplicate aliases, dotted property names, file-order
+prefix pollution, stale open leads. Exit 1 on errors only.
+
+```bash
+python3 tools/lint_vault.py --write-report          # report into Case/Reports/
+python3 tools/lint_vault.py --create-stubs          # unknown [[Names]] -> review-pending entity stubs
+```
+
+Both are stdlib-only and safe to wire into a nightly vault-operator/n8n run.
+
 ## The 3-gesture fact capture (after intake)
 
 1. Open the evidence PDF, select text.

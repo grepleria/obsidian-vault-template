@@ -1,7 +1,12 @@
+---
+case_timezone: ""
+---
 # Case dashboard
 
 New matter? Work through [[Start Here]] once, then run the case from this page.
 Conventions live in [[CONVENTIONS]] — the vocabulary the whole system filters on.
+Set `case_timezone` above (e.g. `America/Edmonton`): naive timestamps in this vault mean
+that clock (CONVENTIONS §Dates).
 
 ## Capture
 
@@ -60,21 +65,39 @@ action:
   openNote: true
 ```
 
+```meta-bind-button
+label: ⚑ Flag lead
+style: default
+action:
+  type: templaterCreateNote
+  templateFile: Templates/lead.md
+  folderPath: Case/Leads
+  fileName: New Lead
+  openNote: true
+```
+
+Mid-thread finding? Flag a **lead** (button above, or type an inline
+`- [ ] … #lead` task where you are) and keep working — see [[CONVENTIONS]] §Leads.
 Questions: run **TaskNotes: Create new task** and tag it `#question`
 (see [[CONVENTIONS]] §Questions).
 
 ## The spreadsheets
 
 [[Facts]] · [[People]] · [[Organizations]] · [[Documents]] · [[Entities]] ·
-[[Issues]] · [[Research]] · [[Transcripts]] · [[Reports]]
+[[Issues]] · [[Leads]] · [[Research]] · [[Transcripts]] · [[Reports]]
 
 Full views: [[chronology.base|Chronology]] · [[cast.base|Cast]] ·
-[[documents.base|Documents]] · [[issues.base|Issues]] · [[research.base|Research]] ·
-[[evaluation.base|Evaluation]] · [[questions.base|Questions]] · [[timeline.base|Timeline]]
+[[documents.base|Documents]] · [[issues.base|Issues]] · [[leads.base|Leads]] ·
+[[research.base|Research]] · [[evaluation.base|Evaluation]] ·
+[[questions.base|Questions]] · [[timeline.base|Timeline]]
 
 ## What's new (14 days)
 
 ![[chronology.base#New in last 14 days]]
+
+## Open leads
+
+![[leads.base#Open leads]]
 
 ## Open questions
 

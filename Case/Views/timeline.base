@@ -1,15 +1,30 @@
-# Timeline strip (CaseWide/TimeMap analog). Phase 3 replaces the fallback table with a
-# Chronos Timeline Bases view (plugin: chronos-timeline) mapping date/date_end/issues.
-# Until Chronos is installed, this compact date-sorted table is the working timeline.
+# Case timeline: facts + dated leads on one axis (CaseWide/TimeMap analog).
+#
+# INTERACTIVE TIMELINE (Chronos): with the `chronos` plugin enabled, open this file,
+# add a view, and pick "Chronos Timeline". Map its properties to ours:
+#   start -> date · end -> date_end · content -> file.name · group -> (your choice:
+#   e.g. formula.kind to swimlane facts vs leads) · color -> optional.
+# Chronos parses exactly our storage grammar (YYYY-MM-DD[THH:mm:ss], no offsets) —
+# offset-bearing values should be case-time normalized per CONVENTIONS §Dates.
+# The table views below are the always-available fallback.
 
 filters:
   and:
-    - 'note.type == "fact"'
     - note.date.isEmpty() == false
+    - or:
+        - 'note.type == "fact"'
+        - file.hasTag("lead")
 
 formulas:
-  when: 'if(note.date_display.isEmpty() == false, note.date_display, date(note.date).format("YYYY-MM-DD"))'
+  when: 'if(note.date_display.isEmpty() == false, note.date_display, if(note.date.toString().contains("T"), date(note.date).format("YYYY-MM-DD HH:mm:ss"), date(note.date).format("YYYY-MM-DD")))'
   year: 'date(note.date).format("YYYY")'
+  kind: 'if(note.type == "fact", "fact", "lead")'
+
+properties:
+  formula.when:
+    displayName: When
+  formula.kind:
+    displayName: Kind
 
 views:
   - type: table
@@ -19,6 +34,7 @@ views:
       direction: ASC
     order:
       - formula.when
+      - formula.kind
       - file.name
       - note.key
       - note.issues
@@ -32,6 +48,7 @@ views:
     name: Key facts only
     filters:
       and:
+        - 'note.type == "fact"'
         - note.key == true
     groupBy:
       property: formula.year
@@ -40,6 +57,21 @@ views:
       - formula.when
       - file.name
       - note.issues
+    sort:
+      - column: note.date
+        direction: ASC
+
+  - type: table
+    name: Leads on the timeline
+    filters:
+      and:
+        - file.hasTag("lead")
+    order:
+      - formula.when
+      - file.name
+      - note.status
+      - note.issues
+      - note.source_cite
     sort:
       - column: note.date
         direction: ASC

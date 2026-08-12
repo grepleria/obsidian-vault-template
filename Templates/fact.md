@@ -8,7 +8,7 @@ const id = tp.user.nextId(tp, folder, "F-");
 let text = (await tp.system.prompt("Fact text — one discrete fact, use [[ShortNames]]", "", false, true)) ?? "";
 if (text.trim() === "") text = "New fact";
 
-const rawDate = (await tp.system.prompt("Date — 2008-05-14 · 05/??/2008 · <2008-06-15 · 1999 · A to B · blank=TBD · na")) ?? "";
+const rawDate = (await tp.system.prompt("Date — 2008-05-14 · 2008-05-14T14:30 · 05/??/2008 · <2008-06-15 · 1999 · A to B · blank=TBD · na")) ?? "";
 const d = tp.user.parseFuzzyDate(rawDate);
 
 const statusOptions = ["undisputed", "disputed-by-us", "disputed-by-opposition", "prospective", "unsure"];

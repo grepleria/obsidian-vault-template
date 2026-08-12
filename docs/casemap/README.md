@@ -46,6 +46,12 @@ functionality with this Obsidian vault platform.
 
 ## Implementation status
 
+**Phase 3 implemented (2026-08-12)**: leads subsystem (mid-investigation findings as
+inline tasks/TaskNotes sharing the fact schema, so they organize by issue and ride the
+case timeline), Chronos timeline integration, issue roll-up materializer + lint agent
+(`tools/`), and the vault-wide **ISO 8601 date profile** — feasibility analysis in
+[iso8601-datetime-feasibility.md](iso8601-datetime-feasibility.md).
+
 **Phase 2 implemented (2026-08-12)**: `tools/` evidence pipeline (production intake with
 OCR + Bates naming + note generation; ASCII transcript converter with page anchors;
 interim .msg→.eml wrapper) plus PDF++ seeded with the quote-and-Bates-cite copy defaults;

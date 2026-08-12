@@ -33,13 +33,15 @@ descendants: []
 
 Element statement / jury-instruction language, or the persuasive theme in one paragraph.
 
-## Facts on this issue
+## Facts on this issue (and sub-issues)
 
 ```base
 filters:
   and:
     - 'note.type == "fact"'
-    - note.issues.contains(this.file.asLink())
+    - or:
+        - note.issues.contains(this.file.asLink())
+        - note.issues.containsAny(this.file.properties.descendants)
 views:
   - type: table
     name: All
@@ -81,8 +83,10 @@ views:
       - note.potential_sources
 ```
 
-<!-- Phase 3: the descendants list is materialized by the roll-up agent; until then this
-     note's views show directly-linked facts only. Link facts to the MOST SPECIFIC issue. -->
+<!-- The descendants list is materialized by tools/maintain_rollups.py (run it after
+     changing the issue tree). Link facts to the MOST SPECIFIC issue; roll-up happens
+     here. If the containsAny clause errors on your Obsidian version, delete that line —
+     direct links still work. -->
 
 ## Sub-issues
 

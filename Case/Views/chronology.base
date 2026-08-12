@@ -3,7 +3,7 @@ filters:
     - 'note.type == "fact"'
 
 formulas:
-  when: 'if(note.date_display.isEmpty() == false, note.date_display, if(note.date.isEmpty() == false, date(note.date).format("YYYY-MM-DD"), if(note.date_qualifier == "na", "n/a", "TBD")))'
+  when: 'if(note.date_display.isEmpty() == false, note.date_display, if(note.date.isEmpty() == false, if(note.date.toString().contains("T"), date(note.date).format("YYYY-MM-DD HH:mm:ss"), date(note.date).format("YYYY-MM-DD")), if(note.date_qualifier == "na", "n/a", "TBD")))'
   sortkey: 'if(note.date.isEmpty() == false, date(note.date), date("1000-01-01"))'
   sourced: '(note.sources.isEmpty() == false) || (note.source_cite.isEmpty() == false)'
 

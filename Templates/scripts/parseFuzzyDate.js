@@ -1,8 +1,9 @@
 /**
  * CaseMap-style fuzzy date input -> typed storage (see Case/CONVENTIONS.md §Dates).
  *
- * Accepts: "" (TBD) · "na" (undated knowledge) · "2008-05-14" · "5/14/2008" ·
- *          "05/??/2008" · "5/2008" · "2008" · prefixes < <= > >= ~ ·
+ * Accepts: "" (TBD) · "na" (undated knowledge) · "2008-05-14" ·
+ *          "2008-05-14T14:30[:00][±hh:mm|Z]" (space separator also accepted; stored with T) ·
+ *          "5/14/2008" · "05/??/2008" · "5/2008" · "2008" · prefixes < <= > >= ~ ·
  *          ranges "A - B" / "A to B".
  * Returns: { date, end, qualifier, display } — date/end as YYYY-MM-DD or "",
  *          qualifier in {on, circa, before, after, on-or-before, on-or-after, range, na},
@@ -31,7 +32,16 @@ function parseSingle(raw) {
     }
   }
 
-  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/); // ISO
+  // ISO datetime — T or space separator in, always normalized to T + seconds out.
+  // Offset suffixes (±hh:mm / Z) are preserved; see CONVENTIONS §Dates for the policy.
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})[T ](\d{1,2}):(\d{2})(?::(\d{2}))?(Z|[+-]\d{2}:?\d{2})?$/);
+  if (m) {
+    let offset = m[7] || "";
+    if (/^[+-]\d{4}$/.test(offset)) offset = offset.slice(0, 3) + ":" + offset.slice(3);
+    const iso = `${m[1]}-${pad2(m[2])}-${pad2(m[3])}T${pad2(m[4])}:${m[5]}:${m[6] || "00"}${offset}`;
+    return { date: iso, qualifier, display: qualifier === "on" ? "" : raw.trim() };
+  }
+  m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/); // ISO date
   if (m) {
     return { date: `${m[1]}-${pad2(m[2])}-${pad2(m[3])}`, qualifier, display: qualifier === "on" ? "" : raw.trim() };
   }

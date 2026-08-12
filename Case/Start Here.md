@@ -53,6 +53,32 @@ Facts without sources yet are **prospective** — enter them anyway with
   in Phase 3).
 - Any view: edit cells inline, copy as Markdown table, or export CSV from the toolbar.
 
+## 4b. Flag leads without losing the thread
+
+Working a linear investigative thread and hit something important that isn't today's
+problem? Two moves, both non-derailing (see [[CONVENTIONS]] §Leads):
+
+- Type an inline task right where you are — `- [ ] Chase the 5/14 wire ref
+  [[ABC-000123]] #lead` — and keep reading. Convert it to a TaskNote later.
+- Or hit **⚑ Flag lead** ([[Case]] / [[Leads]]): title, issues, event date, clipboard
+  quote — under 15 seconds.
+
+Leads carry the same fields as facts (`date` = when it happened in the case story,
+`issues`, `sources`/`source_cite` = where you spotted it) **plus** TaskNotes workflow
+fields (`status`, `due`, `priority`). So they appear in task views *and* on the case
+timeline, filtered by issue like everything else. The [[Leads]] page tracks open, stale,
+and recently-flagged leads; when one proves out, promote it to a fact and mark it done.
+
+## 4c. The interactive timeline
+
+With the **Chronos Timeline** plugin (`chronos`) enabled: open
+`Case/Views/timeline.base` → add view → **Chronos Timeline** → map `start` → `date`,
+`end` → `date_end`, `content` → `file.name`, and `group` → `formula.kind` to swimlane
+facts vs leads. Every date follows one ISO 8601 profile (`YYYY-MM-DD` or
+`YYYY-MM-DDTHH:mm:ss` — [[CONVENTIONS]] §Dates), so facts, leads, documents, and
+TaskNotes items all land on the same axis. The fallback table views work without the
+plugin.
+
 ## 5. Questions and deadlines
 
 Run **TaskNotes: Create new task**, tag it `#question`, add `criticality` and
@@ -117,8 +143,16 @@ the links did the work.
 - **Email:** convert `.msg` → `.eml`/PDF first (`tools/convert_msg.py` interim); Bates-PDF
   what will be evidence-of-record and ingest it like any production.
 
+## Maintenance (Phase 3, available now)
+
+- `tools/maintain_rollups.py` — run after changing the issue tree; it materializes each
+  issue's `descendants` list so issue pages roll up facts from sub-issues.
+- `tools/lint_vault.py` — the conventions cop: vocabulary, ISO dates, sourceless facts,
+  unresolved links (`--create-stubs` turns unknown `[[Names]]` into review-pending entity
+  stubs), duplicate aliases, stale leads. `--write-report` drops the results in
+  [[Reports]].
+
 ## What's next (built in later phases)
 
-Phase 3: Chronos timeline, issue roll-ups, lint agent · Phase 4: DOCX/PDF report
-generators · Phase 5: AI extraction with `review: pending` gating. See
-`docs/casemap/obsidian-replacement-plan.md` in the template repo.
+Phase 4: DOCX/PDF report generators · Phase 5: AI extraction with `review: pending`
+gating. See `docs/casemap/obsidian-replacement-plan.md` in the template repo.

@@ -45,6 +45,13 @@ def parse_fuzzy_date(raw: str) -> tuple[str, str, str]:
         return "", "on", ""
     if s.lower() in ("na", "n/a"):
         return "", "na", ""
+    m = re.fullmatch(r"(\d{4})-(\d{1,2})-(\d{1,2})[T ](\d{1,2}):(\d{2})(?::(\d{2}))?(Z|[+-]\d{2}:?\d{2})?", s)
+    if m:  # ISO datetime, T or space in — normalized to T + seconds out
+        off = m[7] or ""
+        if re.fullmatch(r"[+-]\d{4}", off):
+            off = off[:3] + ":" + off[3:]
+        iso = f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}T{int(m[4]):02d}:{m[5]}:{m[6] or '00'}{off}"
+        return iso, "on", ""
     m = re.fullmatch(r"(\d{4})-(\d{1,2})-(\d{1,2})", s)
     if m:
         return f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}", "on", ""

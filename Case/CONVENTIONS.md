@@ -49,14 +49,56 @@ templates and buttons enforce it. Do not invent variants.
 | `date_qualifier` | `on` · `circa` · `before` · `after` · `on-or-before` · `on-or-after` · `range` · `na` |
 | `review` (agent-proposed records) | `pending` · *(absent once accepted)* |
 
-## Dates (fuzzy dates are a feature)
+## Dates — ISO 8601, one profile everywhere
 
-Storage is always three parts: `date` (a real date — the **sort anchor**, earliest
-plausible moment: May 1 for "May 2008"), `date_qualifier`, and `date_display` (the honest
-human text: `05/??/2008`, `Mid-September 2008`). Ranges add `date_end`; same-moment
-ordering uses `date_seq` (1, 2, …). No date at all = TBD (sorts to the top of the
-chronology); `date_qualifier: na` = true dateless knowledge. The fact/document templates
-parse CaseMap-style input (`05/??/2008`, `<2008-06-15`, `1999`, `A to B`, `na`) for you.
+Every date-valued property in this vault stores **ISO 8601** in exactly two canonical
+shapes, chosen by precision:
+
+| Precision | Storage (canonical) | Examples |
+|---|---|---|
+| Day | `YYYY-MM-DD` | `2008-05-14` |
+| Time | `YYYY-MM-DDTHH:mm:ss` (24-hour, `T` separator, seconds included) | `2008-05-14T14:30:00` |
+
+Rules:
+- **`T`, not a space, in storage.** Obsidian's Date & time property type, Bases `date()`,
+  TaskNotes, and the Chronos timeline all parse the `T` form; a space-separated value
+  breaks typed properties and timeline placement. The space-separated 24-hour rendering
+  (`2008-05-14 14:30:00`) is a **display** concern — the chronology/timeline views render
+  it via formulas, and capture prompts accept space-separated input and normalize it.
+- **Timezone offsets (`±hh:mm` / `Z`) are permitted but exceptional.** Bases sorts them
+  correctly and TaskNotes' own stamps use `Z`, but the property editor and the Chronos
+  timeline are not offset-aware. Policy (CaseMap's model): declare the matter's clock
+  once as `case_timezone` on [[Case]]; naive timestamps mean *that* zone. When the true
+  instant crosses zones (server logs, flights), normalize `date` to case time and keep
+  the offset-bearing original in `date_display` or `source_cite`.
+- **Fuzzy dates are still a feature.** `date` is the **sort anchor** (earliest plausible
+  moment: May 1 for "May 2008"), `date_qualifier` carries the uncertainty, `date_display`
+  the honest human text (`05/??/2008`, `Mid-September 2008`). Ranges add `date_end`;
+  same-moment ordering uses `date_seq`. No date = TBD (sorts to the top);
+  `date_qualifier: na` = dateless knowledge. Capture prompts parse all of it
+  (`05/??/2008`, `<2008-06-15`, `1999`, `2008-05-14 14:30`, `A to B`, `na`).
+- **Semantic separation on task-like records:** `date` = when it happened in the case
+  story (timeline position); `due`/`scheduled` (TaskNotes) = when the team must act;
+  `file.ctime` = when it was captured. Never conflate them.
+
+## Leads (investigative findings to return to)
+
+Mid-thread, you hit something important — capture it without derailing the thread:
+
+- **Zero-friction:** type an inline checkbox where you are —
+  `- [ ] Chase the 5/14 wire ref [[ABC-000123]] #lead` — and keep working. Later, use
+  TaskNotes' *convert inline task* on it (the converted note keeps the `#lead` tag; add
+  fields then).
+- **Structured:** the **⚑ Flag lead** button (on [[Case]] or [[Leads]]) prompts for
+  title, issues, the case-event date if known, and a clipboard source quote — under 15
+  seconds, then back to the thread.
+
+A lead is a TaskNotes task (`#task` + `#lead`) that carries the fact fields: `date`
+(event time in the case story — puts it on the timeline), `issues`, `sources` +
+`source_cite` (where you spotted it), `entered_by`. Work it like a task (status, due,
+priority); when it proves out, **promote it**: create the fact (➕ New fact, reuse the
+quote/cite), link the fact in the lead's Resolution section, mark the lead done. Leads
+are the investigation's working edge; facts are the record.
 
 ## Links carry the analysis
 
