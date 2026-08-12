@@ -3,10 +3,11 @@ case_timezone: ""
 ---
 # Case dashboard
 
-New matter? Work through [[Start Here]] once, then run the case from this page.
-Conventions live in [[CONVENTIONS]] — the vocabulary the whole system filters on.
-Set `case_timezone` above (e.g. `America/Edmonton`): naive timestamps in this vault mean
-that clock (CONVENTIONS §Dates).
+New matter? Work through [[Start Here]] once, then run the case from this page. The
+**[[Field Guide]]** is the working manual — best practices, workflows, and how the
+plugins hand off. Conventions live in [[CONVENTIONS]] — the vocabulary the whole system
+filters on. Set `case_timezone` above (e.g. `America/Edmonton`): naive timestamps in
+this vault mean that clock (CONVENTIONS §Dates).
 
 ## Capture
 

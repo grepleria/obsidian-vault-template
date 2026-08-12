@@ -50,7 +50,7 @@ DATE_FIELDS = {"date", "date_end", "entered", "depo_date", "date_verified", "ser
 ISO_RE = re.compile(r"^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})?)?$")
 SPACE_DT_RE = re.compile(r"^\d{4}-\d{2}-\d{2} \d{1,2}:\d{2}")
 WIKILINK_RE = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]")
-NON_RECORD = {"CONVENTIONS", "Start Here", "Case"}
+NON_RECORD = {"CONVENTIONS", "Start Here", "Case", "Field Guide"}
 
 
 def parse_frontmatter(text: str) -> tuple[dict[str, object], list[str]]:

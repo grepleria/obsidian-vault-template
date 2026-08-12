@@ -14,6 +14,8 @@ linked to issues. This page walks you through a new matter once; then you live o
       Templater user scripts — both preconfigured in the shipped settings).
 - [ ] **Bases** core plugin enabled (it is by default in this template).
 - [ ] Skim [[CONVENTIONS]] — five minutes that make every filter in the vault work.
+- [ ] Bookmark the [[Field Guide]] — the working manual you'll actually live in: best
+      practices, scenario workflows, plugin hand-offs, and the cheat sheet.
 
 ## 1. Build the issue outline (from the pleadings)
 
