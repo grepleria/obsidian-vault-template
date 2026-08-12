@@ -1,5 +1,6 @@
 {
   "userIgnoreFilters": [
-    "/(^|\\/)AGENTS\\.md$/"
+    "/(^|\\/)AGENTS\\.md$/",
+    "/(^|\\/)CLAUDE\\.md$/"
   ]
 }
