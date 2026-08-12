@@ -46,6 +46,11 @@ functionality with this Obsidian vault platform.
 
 ## Implementation status
 
+**Phase 2 implemented (2026-08-12)**: `tools/` evidence pipeline (production intake with
+OCR + Bates naming + note generation; ASCII transcript converter with page anchors;
+interim .msg→.eml wrapper) plus PDF++ seeded with the quote-and-Bates-cite copy defaults;
+scripts exercised against a synthetic production and transcript.
+
 **Phase 1 implemented (2026-08-12)** in the vault itself on this branch: the `Case/`
 module (folder notes with capture buttons + embedded views, `CONVENTIONS.md`,
 `Start Here.md`, `Case.md` dashboard), nine Templater templates + two user scripts

@@ -16,4 +16,11 @@ action:
   openNote: true
 ```
 
+**Bulk productions** don't use the button — run `tools/intake_production.py` (OCRs,
+Bates-names, and generates these notes from the production index; see `tools/README.md`).
+
+**Capture a fact from a PDF in 3 gestures:** select text → click a highlight color in the
+PDF++ toolbar (default action copies *quote + Bates cite*) → **➕ New fact** → "Use
+clipboard as the source quote".
+
 ![[documents.base]]

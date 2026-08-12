@@ -104,9 +104,21 @@ the links did the work.
 
 </details>
 
+## Working with evidence (Phase 2, available now)
+
+- **Bulk production intake:** `tools/intake_production.py` — OCR text layer, Bates-named
+  PDFs in `Attachments/Evidence/`, one document note each (from the production index CSV
+  when you have one). Idempotent; `--dry-run` first.
+- **Highlight → fact in 3 gestures:** select text in any evidence PDF → click a highlight
+  color (the default PDF++ copy action is *quote + Bates cite*, e.g. `ABC-000123 at 14`)
+  → **➕ New fact** → "Use clipboard as the source quote".
+- **Transcripts:** `tools/convert_transcript.py` turns reporter ASCII into a page-anchored
+  transcript note; cite `HawkinsP Depo 112:14`, deep-link `[[HawkinsP Depo#Page 112]]`.
+- **Email:** convert `.msg` → `.eml`/PDF first (`tools/convert_msg.py` interim); Bates-PDF
+  what will be evidence-of-record and ingest it like any production.
+
 ## What's next (built in later phases)
 
-Phase 2: evidence pipeline (OCR intake, PDF++ highlight→fact cites, bulk production
-import, transcript converter) · Phase 3: Chronos timeline, roll-ups, lint agent ·
-Phase 4: DOCX/PDF report generators · Phase 5: AI extraction with `review: pending`
-gating. See `docs/casemap/obsidian-replacement-plan.md` in the template repo.
+Phase 3: Chronos timeline, issue roll-ups, lint agent · Phase 4: DOCX/PDF report
+generators · Phase 5: AI extraction with `review: pending` gating. See
+`docs/casemap/obsidian-replacement-plan.md` in the template repo.

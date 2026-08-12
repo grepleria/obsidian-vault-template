@@ -16,3 +16,8 @@ action:
   fileName: New Transcript
   openNote: true
 ```
+
+Got the court reporter's **ASCII transcript**? `tools/convert_transcript.py` builds the
+note with a `## Page N` section per page (original page/line numbering preserved), so
+`[[HawkinsP Depo#Page 112]]` deep-links and the floating TOC navigates pages. PDF-only
+transcripts: use the button above + PDF++ page cites.

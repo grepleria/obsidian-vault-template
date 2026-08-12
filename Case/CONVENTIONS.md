@@ -25,6 +25,9 @@ templates and buttons enforce it. Do not invent variants.
   (breaks link updating on rename).
 - Evidence files (PDFs) live in `Attachments/Evidence/`, named by Bates
   (`ABC-000123.pdf`) or `<Deponent> Depo.pdf`, matching their metadata note's basename.
+- **Evidence enters through intake, not paste:** `tools/intake_production.py` gives every
+  PDF an OCR text layer (searchability depends on it), the Bates filename, and its
+  document note in one pass. Email evidence is converted (.msg → .eml/PDF) before ingest.
 - Renames are safe (links update, including in properties) — but prefer editing the slug
   only; never change an assigned `F-####`/`X-####` or Bates ID.
 
