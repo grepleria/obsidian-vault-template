@@ -1,0 +1,45 @@
+# Timeline strip (CaseWide/TimeMap analog). Phase 3 replaces the fallback table with a
+# Chronos Timeline Bases view (plugin: chronos-timeline) mapping date/date_end/issues.
+# Until Chronos is installed, this compact date-sorted table is the working timeline.
+
+filters:
+  and:
+    - 'note.type == "fact"'
+    - note.date.isEmpty() == false
+
+formulas:
+  when: 'if(note.date_display.isEmpty() == false, note.date_display, date(note.date).format("YYYY-MM-DD"))'
+  year: 'date(note.date).format("YYYY")'
+
+views:
+  - type: table
+    name: Timeline (fallback table)
+    groupBy:
+      property: formula.year
+      direction: ASC
+    order:
+      - formula.when
+      - file.name
+      - note.key
+      - note.issues
+    sort:
+      - column: note.date
+        direction: ASC
+      - column: note.date_seq
+        direction: ASC
+
+  - type: table
+    name: Key facts only
+    filters:
+      and:
+        - note.key == true
+    groupBy:
+      property: formula.year
+      direction: ASC
+    order:
+      - formula.when
+      - file.name
+      - note.issues
+    sort:
+      - column: note.date
+        direction: ASC

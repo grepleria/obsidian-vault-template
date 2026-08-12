@@ -1,0 +1,58 @@
+filters:
+  and:
+    - 'note.type == "issue"'
+
+properties:
+  note.outline:
+    displayName: '#'
+  file.name:
+    displayName: Issue
+  note.parent:
+    displayName: Parent
+  note.important:
+    displayName: Important
+  note.legal:
+    displayName: Legal element
+  note.msj:
+    displayName: MSJ
+
+views:
+  - type: table
+    name: Issue outline
+    order:
+      - note.outline
+      - file.name
+      - note.parent
+      - note.important
+      - note.legal
+      - note.msj
+      - note.burden
+    sort:
+      - column: note.outline
+        direction: ASC
+
+  - type: table
+    name: Important issues
+    filters:
+      and:
+        - note.important == true
+    order:
+      - note.outline
+      - file.name
+      - note.parent
+    sort:
+      - column: note.outline
+        direction: ASC
+
+  - type: table
+    name: MSJ candidates
+    filters:
+      and:
+        - note.msj == true
+    order:
+      - note.outline
+      - file.name
+      - note.burden
+    sort:
+      - column: note.outline
+        direction: ASC

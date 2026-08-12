@@ -12,5 +12,8 @@
   "obsidian-chat-view",
   "obsidian-meta-bind-plugin",
   "obsidian-paste-as-html",
-  "obsidian-excalidraw-plugin"
+  "obsidian-excalidraw-plugin",
+  "templater-obsidian",
+  "buttons",
+  "fast-text-color"
 ]

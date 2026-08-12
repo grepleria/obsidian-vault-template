@@ -1,0 +1,112 @@
+# Start Here — the Litigation module
+
+This vault replaces CaseMap-style case analysis with plain Markdown: **notes are records,
+properties are fields, wikilinks are relations, and Bases views are the spreadsheets.**
+Every deposition kit, SJ fact statement, and chronology is a *filtered view* over three
+disciplines: one sourced fact per note, one canonical short name per player, and facts
+linked to issues. This page walks you through a new matter once; then you live on
+[[Case]] (click the **Case** folder).
+
+## 0. Before you start
+
+- [ ] Community plugins enabled — this module needs **Templater** and **Meta Bind**
+      (base-build plugins; `Templates/` holds the templates, `Templates/scripts/` the
+      Templater user scripts — both preconfigured in the shipped settings).
+- [ ] **Bases** core plugin enabled (it is by default in this template).
+- [ ] Skim [[CONVENTIONS]] — five minutes that make every filter in the vault work.
+
+## 1. Build the issue outline (from the pleadings)
+
+Use **➕ New issue** on [[Issues]] for each claim/defense, then each **element** (start
+from the jury instructions), plus persuasive themes. Set `parent` to nest and zero-padded
+`outline` numbers (`01`, `01.02`) to order. Rule: facts link to the **most specific**
+issue.
+
+## 2. Seed the cast of characters
+
+**➕ New person / organization / entity** — throw in everyone likely to be mentioned
+(no add/don't-add deliberation; juniors can do this straight from documents). The
+template suggests the short name (`Philip Hawkins` → `HawkinsP`); the `role` line states
+the nexus ("first officer to arrive at the scene"), never a generic label.
+
+## 3. Enter your first facts
+
+**➕ New fact** (on [[Case]] or [[Facts]]) prompts for everything: fact text with
+`[[ShortNames]]`, a date (fuzzy forms like `05/??/2008`, `<2008-06-15`, `1999`, or blank
+for TBD all work), status, materiality, issues, and the source cite. Two tests before you
+save: could a new team member act on this fact without asking you anything (*memory
+replacement, not memory jogger*)? and *so what* — why does it matter?
+
+Facts without sources yet are **prospective** — enter them anyway with
+`potential_sources`; that list *is* your discovery plan.
+
+## 4. Tour the views
+
+- [[Facts]] → the **Chronology** (TBD facts float to top), plus *Key facts*, *Disputed*,
+  *Prospective — discovery wish list*, *Undisputed + material (SJ pool)*, *No source
+  (audit)*, *New in last 14 days* (the weekly what's-new).
+- [[People]] → witness board. Open a person: their **mentions**, **facts sourced from
+  them**, and **open questions for them** — that page *is* the deposition-prep kit.
+- [[Documents]] → index, hot docs, review queue, privilege-log source, exhibits.
+- [[Issues]] → outline; open an issue for its facts, SJ pool, wish list, and children.
+- [[timeline.base|Timeline]] → year-grouped strip (interactive Chronos timeline arrives
+  in Phase 3).
+- Any view: edit cells inline, copy as Markdown table, or export CSV from the toolbar.
+
+## 5. Questions and deadlines
+
+Run **TaskNotes: Create new task**, tag it `#question`, add `criticality` and
+`question_for` (see [[CONVENTIONS]]). Errata deadlines, discovery cutoffs, and motion
+dates are ordinary TaskNotes with due dates — the existing TaskNotes agenda/calendar
+views are your docket.
+
+## 6. Make it your team's
+
+- Evaluation columns: in `Case/Views/evaluation.base`, rename `eval_aa`/`eval_bb` to your
+  evaluators' `eval_<initials>` columns; each attorney fills only their own.
+- Case templates per matter type: copy this vault's `Case/` + `Templates/` as a starting
+  point and pre-load the issue tree.
+- If the folder-note buttons ever double-prompt after a plugin update, disable Templater's
+  *Trigger on new file creation* or remove that folder's folder-template mapping — the
+  buttons alone are sufficient.
+
+## Worked micro-example (the Hawkins case)
+
+<details><summary>A fact, its source, and what the views do with them</summary>
+
+`Case/People/HawkinsP.md` — frontmatter: `type: person`, `full_name: Philip Hawkins`,
+`role: "ABI VP of Sales; plaintiff's key witness on scienter"`, `side: opposition`.
+
+`Case/Documents/ABC-000123.md` — `type: document`, `bates_begin: ABC-000123`,
+`date: 2008-05-14`, `doc_type: memo`, `review_status: hot`; PDF at
+`Attachments/Evidence/ABC-000123.pdf`.
+
+`Case/Facts/F-0001 Hawkins resigns from Syntech.md`:
+
+```yaml
+---
+type: fact
+date: 1999-06-14
+date_qualifier: on
+status: undisputed
+materiality: material
+issues: ["[[FraudScienter]]"]
+sources: ["[[ABC-000123]]", "[[HawkinsP Depo]]"]
+source_cite: "ABC-000123 at 2; HawkinsP Depo 112:14"
+---
+[[HawkinsP]] resigned from [[Syntech]] on June 14, 1999 and started at [[ABI]] the next day.
+```
+
+Now: the Chronology shows it under 1999-06-14; `FraudScienter`'s page lists it in the SJ
+pool; `HawkinsP`'s page shows it under *Mentions* and — because of the `sources` link —
+the depo transcript note lists it as testimony drawn from page 112. No report was written;
+the links did the work.
+
+</details>
+
+## What's next (built in later phases)
+
+Phase 2: evidence pipeline (OCR intake, PDF++ highlight→fact cites, bulk production
+import, transcript converter) · Phase 3: Chronos timeline, roll-ups, lint agent ·
+Phase 4: DOCX/PDF report generators · Phase 5: AI extraction with `review: pending`
+gating. See `docs/casemap/obsidian-replacement-plan.md` in the template repo.
