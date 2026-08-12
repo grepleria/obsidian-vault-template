@@ -1,0 +1,96 @@
+# Leads = TaskNotes tasks that also carry the #lead tag (Case/CONVENTIONS.md §Leads).
+# `date` = case-event time (timeline position); `due`/`scheduled` = when to act on it.
+
+filters:
+  and:
+    - file.hasTag("task")
+    - file.hasTag("lead")
+
+formulas:
+  when: 'if(note.date_display.isEmpty() == false, note.date_display, if(note.date.isEmpty() == false, if(note.date.toString().contains("T"), date(note.date).format("YYYY-MM-DD HH:mm:ss"), date(note.date).format("YYYY-MM-DD")), "—"))'
+  age_days: '((number(now()) - number(file.ctime)) / 86400000).floor()'
+
+properties:
+  formula.when:
+    displayName: Event date
+  note.source_cite:
+    displayName: Spotted at
+  formula.age_days:
+    displayName: Age (d)
+
+views:
+  - type: table
+    name: Open leads
+    filters:
+      and:
+        - 'note.status != "done"'
+    order:
+      - file.name
+      - note.priority
+      - note.issues
+      - formula.when
+      - note.source_cite
+      - note.due
+      - formula.age_days
+    sort:
+      - column: note.priority
+        direction: DESC
+      - column: file.ctime
+        direction: ASC
+
+  - type: table
+    name: Recently flagged (7d)
+    filters:
+      and:
+        - 'file.ctime > now() - "7d"'
+    order:
+      - file.name
+      - note.entered_by
+      - note.issues
+      - note.source_cite
+      - file.ctime
+    sort:
+      - column: file.ctime
+        direction: DESC
+
+  - type: table
+    name: Dated (on the timeline)
+    filters:
+      and:
+        - note.date.isEmpty() == false
+    order:
+      - formula.when
+      - file.name
+      - note.status
+      - note.issues
+    sort:
+      - column: note.date
+        direction: ASC
+
+  - type: table
+    name: Stale (open > 14d)
+    filters:
+      and:
+        - 'note.status != "done"'
+        - 'file.ctime < now() - "14d"'
+    order:
+      - file.name
+      - formula.age_days
+      - note.entered_by
+      - note.issues
+    sort:
+      - column: file.ctime
+        direction: ASC
+
+  - type: table
+    name: Resolved
+    filters:
+      and:
+        - 'note.status == "done"'
+    order:
+      - file.name
+      - note.issues
+      - file.mtime
+    sort:
+      - column: file.mtime
+        direction: DESC

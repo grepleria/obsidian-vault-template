@@ -1,0 +1,22 @@
+{
+  "templates_folder": "Templates",
+  "trigger_on_file_creation": true,
+  "auto_jump_to_cursor": false,
+  "enable_system_commands": false,
+  "user_scripts_folder": "Templates/scripts",
+  "enable_folder_templates": true,
+  "folder_templates": [
+    { "folder": "Case/People", "template": "Templates/person.md" },
+    { "folder": "Case/Organizations", "template": "Templates/organization.md" },
+    { "folder": "Case/Documents", "template": "Templates/document.md" },
+    { "folder": "Case/Entities", "template": "Templates/entity.md" },
+    { "folder": "Case/Issues", "template": "Templates/issue.md" },
+    { "folder": "Case/Research", "template": "Templates/authority.md" },
+    { "folder": "Case/Transcripts", "template": "Templates/transcript.md" }
+  ],
+  "syntax_highlighting": true,
+  "syntax_highlighting_mobile": false,
+  "enabled_templates_hotkeys": [],
+  "startup_templates": [],
+  "intellisense_render": 1
+}

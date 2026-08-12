@@ -1,0 +1,52 @@
+filters:
+  or:
+    - 'note.type == "authority"'
+    - 'note.type == "extract"'
+
+views:
+  - type: table
+    name: Authorities
+    filters:
+      and:
+        - 'note.type == "authority"'
+    order:
+      - file.name
+      - note.citation
+      - note.authority_type
+      - note.jurisdiction
+      - note.date_verified
+      - note.issues
+    sort:
+      - column: file.name
+        direction: ASC
+
+  - type: table
+    name: Extracts
+    filters:
+      and:
+        - 'note.type == "extract"'
+    order:
+      - note.authority
+      - note.order
+      - file.name
+      - note.criticality
+      - note.issues
+    sort:
+      - column: note.authority
+        direction: ASC
+      - column: note.order
+        direction: ASC
+
+  - type: table
+    name: Cite-check due (90d)
+    filters:
+      and:
+        - 'note.type == "authority"'
+        - 'note.date_verified.isEmpty() || date(note.date_verified) < today() - "90d"'
+    order:
+      - file.name
+      - note.citation
+      - note.date_verified
+    sort:
+      - column: note.date_verified
+        direction: ASC

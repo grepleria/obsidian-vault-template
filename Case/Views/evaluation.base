@@ -1,0 +1,64 @@
+# Evaluation views. Per-user evaluation columns are properties named eval_<initials>
+# (e.g. eval_wde). Rename the eval_aa / eval_bb placeholders below to your team's
+# columns — see Case/CONVENTIONS.md §Evaluation. Values: heavily-for-us · for-us ·
+# neutral · against-us · heavily-against-us.
+
+filters:
+  and:
+    - 'note.type == "fact"'
+
+formulas:
+  when: 'if(note.date_display.isEmpty() == false, note.date_display, if(note.date.isEmpty() == false, date(note.date).format("YYYY-MM-DD"), "TBD"))'
+  diverges: '(note.eval_aa.isEmpty() == false) && (note.eval_bb.isEmpty() == false) && (note.eval_aa != note.eval_bb)'
+
+views:
+  - type: table
+    name: By status
+    groupBy:
+      property: note.status
+      direction: ASC
+    order:
+      - formula.when
+      - file.name
+      - note.materiality
+      - note.issues
+    sort:
+      - column: note.date
+        direction: ASC
+
+  - type: table
+    name: Evaluation columns
+    order:
+      - formula.when
+      - file.name
+      - note.eval_aa
+      - note.eval_bb
+      - note.status
+      - note.issues
+    sort:
+      - column: note.date
+        direction: ASC
+
+  - type: table
+    name: Divergent evaluations
+    filters:
+      and:
+        - formula.diverges == true
+    order:
+      - formula.when
+      - file.name
+      - note.eval_aa
+      - note.eval_bb
+      - note.issues
+
+  - type: table
+    name: Unevaluated
+    filters:
+      and:
+        - note.eval_aa.isEmpty()
+        - note.eval_bb.isEmpty()
+    order:
+      - formula.when
+      - file.name
+      - note.status
+      - note.entered_by

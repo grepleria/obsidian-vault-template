@@ -1,0 +1,130 @@
+filters:
+  and:
+    - 'note.type == "fact"'
+
+formulas:
+  when: 'if(note.date_display.isEmpty() == false, note.date_display, if(note.date.isEmpty() == false, if(note.date.toString().contains("T"), date(note.date).format("YYYY-MM-DD HH:mm:ss"), date(note.date).format("YYYY-MM-DD")), if(note.date_qualifier == "na", "n/a", "TBD")))'
+  sortkey: 'if(note.date.isEmpty() == false, date(note.date), date("1000-01-01"))'
+  sourced: '(note.sources.isEmpty() == false) || (note.source_cite.isEmpty() == false)'
+
+properties:
+  formula.when:
+    displayName: Date
+  note.status:
+    displayName: Status
+  note.materiality:
+    displayName: Material
+  note.issues:
+    displayName: Issues
+  note.source_cite:
+    displayName: Source(s)
+  note.key:
+    displayName: Key
+
+views:
+  - type: table
+    name: Chronology
+    order:
+      - formula.when
+      - file.name
+      - note.status
+      - note.materiality
+      - note.key
+      - note.issues
+      - note.source_cite
+    sort:
+      - column: formula.sortkey
+        direction: ASC
+      - column: note.date_seq
+        direction: ASC
+
+  - type: table
+    name: Key facts
+    filters:
+      and:
+        - note.key == true
+    order:
+      - formula.when
+      - file.name
+      - note.status
+      - note.issues
+      - note.source_cite
+    sort:
+      - column: formula.sortkey
+        direction: ASC
+
+  - type: table
+    name: Undisputed + material (SJ pool)
+    filters:
+      and:
+        - 'note.status == "undisputed"'
+        - 'note.materiality == "material"'
+    order:
+      - formula.when
+      - file.name
+      - note.issues
+      - note.source_cite
+    sort:
+      - column: formula.sortkey
+        direction: ASC
+
+  - type: table
+    name: Disputed
+    filters:
+      or:
+        - 'note.status == "disputed-by-us"'
+        - 'note.status == "disputed-by-opposition"'
+    order:
+      - formula.when
+      - file.name
+      - note.status
+      - note.issues
+      - note.source_cite
+    sort:
+      - column: formula.sortkey
+        direction: ASC
+
+  - type: table
+    name: Prospective — discovery wish list
+    filters:
+      and:
+        - 'note.status == "prospective"'
+    order:
+      - formula.when
+      - file.name
+      - note.potential_sources
+      - note.issues
+    sort:
+      - column: formula.sortkey
+        direction: ASC
+
+  - type: table
+    name: No source (audit)
+    filters:
+      and:
+        - formula.sourced == false
+        - 'note.status != "prospective"'
+    order:
+      - formula.when
+      - file.name
+      - note.status
+      - note.entered_by
+    sort:
+      - column: formula.sortkey
+        direction: ASC
+
+  - type: table
+    name: New in last 14 days
+    filters:
+      or:
+        - 'file.ctime > now() - "14d"'
+        - 'file.mtime > now() - "14d"'
+    order:
+      - formula.when
+      - file.name
+      - note.status
+      - note.entered_by
+      - file.ctime
+    sort:
+      - column: file.ctime
+        direction: DESC

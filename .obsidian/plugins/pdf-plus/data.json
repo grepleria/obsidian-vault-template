@@ -19,9 +19,13 @@
     {
       "name": "None",
       "template": ""
+    },
+    {
+      "name": "Bates cite",
+      "template": "{{file.basename}} at {{pageLabel}}"
     }
   ],
-  "defaultDisplayTextFormatIndex": 0,
+  "defaultDisplayTextFormatIndex": 5,
   "syncDisplayTextFormat": true,
   "syncDefaultDisplayTextFormat": false,
   "copyCommands": [
@@ -44,6 +48,10 @@
     {
       "name": "Quote in callout",
       "template": "> [!{{calloutType}}|{{color}}] {{linkWithDisplay}}\n> > {{text}}\n> \n> "
+    },
+    {
+      "name": "Fact source (quote + cite)",
+      "template": "> \"{{text}}\"\n> — {{linkWithDisplay}}\n"
     }
   ],
   "useAnotherCopyTemplateWhenNoSelection": false,
@@ -98,7 +106,7 @@
   "singleMDLeafInSidebar": true,
   "alwaysUseSidebar": true,
   "ignoreExistingMarkdownTabIn": [],
-  "defaultColorPaletteActionIndex": 4,
+  "defaultColorPaletteActionIndex": 5,
   "syncColorPaletteAction": true,
   "syncDefaultColorPaletteAction": false,
   "proxyMDProperty": "PDF",

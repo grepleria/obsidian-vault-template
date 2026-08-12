@@ -1,0 +1,112 @@
+filters:
+  and:
+    - 'note.type == "document"'
+
+formulas:
+  when: 'if(note.date_display.isEmpty() == false, note.date_display, if(note.date.isEmpty() == false, date(note.date).format("YYYY-MM-DD"), "unknown"))'
+  sortkey: 'if(note.date.isEmpty() == false, date(note.date), date("1000-01-01"))'
+
+properties:
+  file.name:
+    displayName: Bates begin
+  note.bates_end:
+    displayName: Bates end
+  formula.when:
+    displayName: Date
+  note.doc_type:
+    displayName: Type
+  note.authors:
+    displayName: Author(s)
+  note.recipients:
+    displayName: Recipient(s)
+  note.producing_party:
+    displayName: Producing party
+  note.review_status:
+    displayName: Review
+  note.privilege:
+    displayName: Privilege
+
+views:
+  - type: table
+    name: Document index
+    order:
+      - file.name
+      - note.bates_end
+      - formula.when
+      - note.doc_type
+      - note.authors
+      - note.recipients
+      - note.producing_party
+      - note.review_status
+    sort:
+      - column: formula.sortkey
+        direction: ASC
+
+  - type: table
+    name: Hot documents
+    filters:
+      and:
+        - 'note.review_status == "hot"'
+    order:
+      - file.name
+      - formula.when
+      - note.doc_type
+      - note.authors
+      - note.depo_exhibit
+      - note.trial_exhibit
+    sort:
+      - column: formula.sortkey
+        direction: ASC
+
+  - type: table
+    name: Review queue
+    filters:
+      or:
+        - 'note.review_status == "unreviewed"'
+        - 'note.review_status == "in-review"'
+    order:
+      - file.name
+      - formula.when
+      - note.doc_type
+      - note.review_status
+      - note.reviewed_by
+    sort:
+      - column: file.name
+        direction: ASC
+
+  - type: table
+    name: Privilege log source
+    filters:
+      and:
+        - 'note.privilege != "none"'
+        - note.privilege.isEmpty() == false
+    order:
+      - file.name
+      - note.bates_end
+      - formula.when
+      - note.doc_type
+      - note.authors
+      - note.recipients
+      - note.privilege
+      - note.privilege_basis
+    sort:
+      - column: file.name
+        direction: ASC
+
+  - type: table
+    name: Exhibits
+    filters:
+      or:
+        - note.depo_exhibit.isEmpty() == false
+        - note.trial_exhibit.isEmpty() == false
+    order:
+      - note.depo_exhibit
+      - note.trial_exhibit
+      - file.name
+      - formula.when
+      - note.doc_type
+    sort:
+      - column: note.trial_exhibit
+        direction: ASC
+      - column: note.depo_exhibit
+        direction: ASC

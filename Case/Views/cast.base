@@ -1,0 +1,96 @@
+filters:
+  or:
+    - 'note.type == "person"'
+    - 'note.type == "organization"'
+    - 'note.type == "entity"'
+
+properties:
+  file.name:
+    displayName: Short name
+  note.full_name:
+    displayName: Full name
+  note.role:
+    displayName: Role in case
+  note.side:
+    displayName: Side
+  note.key:
+    displayName: Key
+
+views:
+  - type: table
+    name: Cast of characters
+    order:
+      - file.name
+      - note.type
+      - note.full_name
+      - note.role
+      - note.side
+      - note.key
+    sort:
+      - column: note.type
+        direction: ASC
+      - column: file.name
+        direction: ASC
+
+  - type: table
+    name: Key players
+    filters:
+      and:
+        - note.key == true
+    order:
+      - file.name
+      - note.type
+      - note.full_name
+      - note.role
+      - note.side
+    sort:
+      - column: file.name
+        direction: ASC
+
+  - type: table
+    name: Witnesses
+    filters:
+      and:
+        - 'note.type == "person"'
+    order:
+      - file.name
+      - note.full_name
+      - note.depo_status
+      - note.depo_date
+      - note.at_trial
+      - note.calling_party
+      - note.counsel
+    sort:
+      - column: note.depo_date
+        direction: ASC
+
+  - type: table
+    name: Organizations
+    filters:
+      and:
+        - 'note.type == "organization"'
+    order:
+      - file.name
+      - note.full_name
+      - note.role
+      - note.side
+      - note.key
+      - note.counsel
+    sort:
+      - column: file.name
+        direction: ASC
+
+  - type: table
+    name: Other entities
+    filters:
+      and:
+        - 'note.type == "entity"'
+    order:
+      - file.name
+      - note.entity_type
+      - note.full_name
+      - note.role
+      - note.key
+    sort:
+      - column: note.entity_type
+        direction: ASC

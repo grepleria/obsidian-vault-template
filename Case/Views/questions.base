@@ -1,0 +1,50 @@
+# Questions = TaskNotes tasks that also carry the #question tag, plus properties
+# criticality (a | b | c) and question_for (list of [[ShortName]] links).
+# Create them with "TaskNotes: Create new task" and add the question tag.
+
+filters:
+  and:
+    - file.hasTag("task")
+    - file.hasTag("question")
+
+views:
+  - type: table
+    name: Open questions
+    filters:
+      and:
+        - 'note.status != "done"'
+    order:
+      - file.name
+      - note.criticality
+      - note.question_for
+      - note.due
+      - note.status
+    sort:
+      - column: note.criticality
+        direction: ASC
+      - column: note.due
+        direction: ASC
+
+  - type: table
+    name: By criticality
+    groupBy:
+      property: note.criticality
+      direction: ASC
+    order:
+      - file.name
+      - note.question_for
+      - note.due
+      - note.status
+
+  - type: table
+    name: Answered
+    filters:
+      and:
+        - 'note.status == "done"'
+    order:
+      - file.name
+      - note.question_for
+      - file.mtime
+    sort:
+      - column: file.mtime
+        direction: DESC
