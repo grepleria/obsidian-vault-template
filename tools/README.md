@@ -75,6 +75,18 @@ python3 tools/lint_vault.py --create-stubs          # unknown [[Names]] -> revie
 
 Both are stdlib-only and safe to wire into a nightly vault-operator/n8n run.
 
+## validate_module.rb — structural validator (template development)
+
+The "does it parse" layer (lint is the "is the data right" layer): every `.base` file and
+fenced `base`/`meta-bind-button` block, template frontmatter (Templater tags
+neutralized), `.obsidian` JSON configs, and `![[x.base#View]]` embed anchors against
+real view names. Run before committing template changes; exit 1 on any failure. Uses the
+ruby shipped with macOS (Python was avoided here because its stdlib has no YAML parser).
+
+```bash
+ruby tools/validate_module.rb
+```
+
 ## The 3-gesture fact capture (after intake)
 
 1. Open the evidence PDF, select text.

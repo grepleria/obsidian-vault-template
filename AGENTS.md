@@ -80,8 +80,9 @@ docs/casemap/          research + design docs (repo meta)
   implementing; conventions changes land in `Case/CONVENTIONS.md` *and* the templates
   *and* `.obsidian/types.json` together.
 - `.base` syntax must follow the idioms already proven in `TaskNotes/Views/*.base` and
-  `Case/Views/*.base`; validate YAML before committing (every `.base`, plus fenced
-  `base`/`meta-bind-button` blocks in Markdown).
+  `Case/Views/*.base`; run `ruby tools/validate_module.rb` before committing — it parses
+  every `.base`, every fenced `base`/`meta-bind-button` block, template frontmatter, the
+  `.obsidian` JSON configs, and checks embed anchors against real view names.
 - Plugin settings ship as `.obsidian/plugins/<id>/data.json`; new plugin IDs go in
   `.obsidian/community-plugins.json` (binaries come from the provisioning layer — never
   vendor secrets; `plugin-policy.json` is public).
